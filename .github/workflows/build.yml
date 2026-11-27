@@ -25,16 +25,22 @@ jobs:
             curl xz-utils patch python3 \
             cmake ninja-build git
 
-      - name: Build Xbox 360 toolchain
+      
+      - name: Build Xbox toolchain
         run: |
+          cd xsdk
           PREFIX="$HOME/xsdk-gcc" \
           WORK="$HOME/xsdk-gcc-work" \
           JOBS=2 \
           tools/toolchain/build.sh
 
+
+      
       - name: Build XSDK
         run: |
+          cd xsdk
           make -j2 TOOLCHAIN="$HOME/xsdk-gcc/bin/powerpc-xsdk-elf-"
+
 
       - name: Upload test XEX
         uses: actions/upload-artifact@v4
