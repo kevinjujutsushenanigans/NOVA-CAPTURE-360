@@ -12,9 +12,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 180
 
-    steps:
-      - name: Download source
+    
+      - name: Checkout Xbox SDK
         uses: actions/checkout@v4
+        with:
+          repository: xenosworks/xsdk
+          path: xsdk
+
 
       - name: Install dependencies
         run: |
