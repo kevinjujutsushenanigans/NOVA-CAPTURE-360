@@ -13,7 +13,7 @@ jobs:
     timeout-minutes: 180
 
     
-      - name: Checkout Xbox SDK
+            - name: Checkout Xbox SDK
         uses: actions/checkout@v4
         with:
           repository: xenosworks/xsdk
