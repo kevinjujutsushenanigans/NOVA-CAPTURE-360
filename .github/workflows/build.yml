@@ -30,13 +30,13 @@ jobs:
             curl xz-utils patch python3 \
             cmake ninja-build git
    
-      - name: Build Xbox toolchain
+            - name: Build Xbox toolchain
         run: |
           cd xsdk
           PREFIX="$HOME/xsdk-gcc" \
           WORK="$HOME/xsdk-gcc-work" \
           JOBS=2 \
-          tools/toolchain/build.sh
+          tools/toolchain/build.sh 
 
 
       
@@ -50,5 +50,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: NOVA-TEST-XEX
-          path: build/xsdk_test.xex
+          path: xsdk/build/xsdk_test.xex
           if-no-files-found: error
